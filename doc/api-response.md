@@ -15,7 +15,7 @@ Represents the result of an API call, including response metadata and the return
 
 ```java
 import java.io.IOException;
-import com.example.api.exceptions;
+import localhost59618.exceptions;
 
 exampleController.getExampleTypeAsync(body).thenAccept(result -> {
     // success callback handler

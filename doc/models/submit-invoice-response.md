@@ -1,10 +1,6 @@
 
 # Submit Invoice Response
 
-Acknowledgement that the invoice was accepted for processing.
-
-*This model accepts additional fields of type Object.*
-
 ## Structure
 
 `SubmitInvoiceResponse`
@@ -13,22 +9,32 @@ Acknowledgement that the invoice was accepted for processing.
 
 | Name | Type | Tags | Description | Getter | Setter |
 |  --- | --- | --- | --- | --- | --- |
-| `InvoiceNumber` | `String` | Optional | The factoring company's invoice number (echoed back). | String getInvoiceNumber() | setInvoiceNumber(String invoiceNumber) |
-| `Status` | [`InvoiceStatus`](../../doc/models/invoice-status.md) | Optional | Processing and payment status of an invoice. The lifecycle typically flows: `Received` → `Validating` → `Processing` → `Approved` → `NotPaid` → `Paid`. Branches include `AwaitingDocuments`, `PendingExceptions`, and `Rejected`. | InvoiceStatus getStatus() | setStatus(InvoiceStatus status) |
-| `ReceivedAt` | `LocalDateTime` | Optional | UTC timestamp indicating when the invoice was received. | LocalDateTime getReceivedAt() | setReceivedAt(LocalDateTime receivedAt) |
-| `AdditionalProperties` | `Map<String, Object>` | Optional | - | Object getAdditionalProperty(String key) | additionalProperty(String key, Object value) |
+| `Data` | [`SubmitInvoiceResponseData`](../../doc/models/submit-invoice-response-data.md) | Optional | - | SubmitInvoiceResponseData getData() | setData(SubmitInvoiceResponseData data) |
+| `Errors` | `List<String>` | Optional | - | List<String> getErrors() | setErrors(List<String> errors) |
+| `IsSuccess` | `Boolean` | Optional | - | Boolean getIsSuccess() | setIsSuccess(Boolean isSuccess) |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "invoiceNumber": "FC-INV-2026-00987",
-  "status": "Received",
-  "receivedAt": "2016-03-13T12:52:32.123Z",
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+```java
+import java.io.IOException;
+import java.util.Arrays;
+import localhost59618.ApiHelper;
+import localhost59618.DateTimeHelper;
+import localhost59618.models.SubmitInvoiceResponse;
+import localhost59618.models.SubmitInvoiceResponseData;
+
+SubmitInvoiceResponse submitInvoiceResponse = new SubmitInvoiceResponse.Builder()
+    .data(new SubmitInvoiceResponseData.Builder()
+        .invoiceNumber("invoiceNumber0")
+        .receivedAt(DateTimeHelper.fromRfc8601DateTime("2016-03-13T12:52:32.123Z"))
+        .status(78)
+    .additionalProperty("exampleAdditionalProperty", ApiHelper.deserialize("{\"key1\":\"val1\",\"key2\":\"val2\"}"))
+        .build())
+    .errors(Arrays.asList(
+        "errors7",
+        "errors8"
+    ))
+    .isSuccess(false)
+    .build();
 ```
 

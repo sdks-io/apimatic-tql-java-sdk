@@ -1,10 +1,6 @@
 
 # Assignment Request
 
-Request to assign or unassign a factoring company from a carrier. The carrier is identified by `carrier`. The `effectiveDate` indicates when the assignment or un-assignment took effect.
-
-*This model accepts additional fields of type Object.*
-
 ## Structure
 
 `AssignmentRequest`
@@ -13,41 +9,38 @@ Request to assign or unassign a factoring company from a carrier. The carrier is
 
 | Name | Type | Tags | Description | Getter | Setter |
 |  --- | --- | --- | --- | --- | --- |
-| `Carrier` | [`CarrierInput2`](../../doc/models/containers/carrier-input-2.md) | Required | Carrier information for the invoiced shipment. At least one of `mcNumber` or `dotNumber` must be provided. | CarrierInput2 getCarrier() | setCarrier(CarrierInput2 carrier) |
-| `Status` | [`AssignmentStatus`](../../doc/models/assignment-status.md) | Required | Whether the factoring company is assigned to or unassigned from the carrier. | AssignmentStatus getStatus() | setStatus(AssignmentStatus status) |
-| `EffectiveDate` | `LocalDate` | Required | The date the assignment or un-assignment took effect ("as of" date). [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) date format (YYYY-MM-DD). | LocalDate getEffectiveDate() | setEffectiveDate(LocalDate effectiveDate) |
-| `Document` | [`Base64Document`](../../doc/models/base-64-document.md) | Optional | An optional document to include with the request, encoded as a base64 string. | Base64Document getDocument() | setDocument(Base64Document document) |
-| `AdditionalProperties` | `Map<String, Object>` | Optional | - | Object getAdditionalProperty(String key) | additionalProperty(String key, Object value) |
+| `Carrier` | [`Carrier`](../../doc/models/carrier.md) | Optional | - | Carrier getCarrier() | setCarrier(Carrier carrier) |
+| `Document` | [`UploadRequest`](../../doc/models/upload-request.md) | Optional | - | UploadRequest getDocument() | setDocument(UploadRequest document) |
+| `EffectiveDate` | `LocalDate` | Optional | - | LocalDate getEffectiveDate() | setEffectiveDate(LocalDate effectiveDate) |
+| `Status` | `Integer` | Optional | - | Integer getStatus() | setStatus(Integer status) |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "carrier": {
-    "carrierName": "Swift Logistics LLC",
-    "mcNumber": "MC-654321",
-    "dotNumber": "7654321",
-    "scac": "SWFT",
-    "exampleAdditionalProperty": {
-      "key1": "val1",
-      "key2": "val2"
-    }
-  },
-  "status": "Assigned",
-  "effectiveDate": "2026-04-24",
-  "document": {
-    "content": "content0",
-    "fileName": "fileName0",
-    "contentType": "contentType2",
-    "exampleAdditionalProperty": {
-      "key1": "val1",
-      "key2": "val2"
-    }
-  },
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+```java
+import java.io.IOException;
+import localhost59618.ApiHelper;
+import localhost59618.DateTimeHelper;
+import localhost59618.models.AssignmentRequest;
+import localhost59618.models.Carrier;
+import localhost59618.models.UploadRequest;
+
+AssignmentRequest assignmentRequest = new AssignmentRequest.Builder()
+    .carrier(new Carrier.Builder()
+        .carrierName("carrierName0")
+        .dotNumber("dotNumber6")
+        .mcNumber("mcNumber0")
+        .scac("scac2")
+        .build())
+    .document(new UploadRequest.Builder()
+        .content("content0")
+        .contentType("contentType2")
+        .documentType(98)
+        .fileName("fileName0")
+        .invoiceNumber("invoiceNumber6")
+    .additionalProperty("exampleAdditionalProperty", ApiHelper.deserialize("{\"key1\":\"val1\",\"key2\":\"val2\"}"))
+        .build())
+    .effectiveDate(DateTimeHelper.fromSimpleDate("2016-03-13"))
+    .status(246)
+    .build();
 ```
 

@@ -24,10 +24,10 @@ To configure the SDK to use a proxy server, initialize the proxy configuration d
 ## Usage Example
 
 ```java
-import com.example.api.TqlOtrFactoringDataExchangeClient;
-import com.example.api.http.client.HttpProxyConfiguration;
+import localhost59618.FreightFinancialsWebhookIngestionApiClient;
+import localhost59618.http.client.HttpProxyConfiguration;
 
-TqlOtrFactoringDataExchangeClient client = new TqlOtrFactoringDataExchangeClient.Builder()
+FreightFinancialsWebhookIngestionApiClient client = new FreightFinancialsWebhookIngestionApiClient.Builder()
   .httpClientConfig(configBuilder -> configBuilder
       .proxyConfig(new HttpProxyConfiguration.Builder("http://localhost",
           8080).auth("username", "password")))
